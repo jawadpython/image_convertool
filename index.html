@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Image Converter — Convert Between All Formats</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="logo">
+        <svg class="logo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="3" y="3" width="18" height="18" rx="2"/>
+          <circle cx="8.5" cy="8.5" r="1.5"/>
+          <path d="M21 15l-5-5L5 21"/>
+        </svg>
+        <h1>Image Converter</h1>
+      </div>
+      <p class="tagline">Convert between PNG, JPEG, WebP, GIF, BMP & more — all in your browser</p>
+    </header>
+
+    <main class="main">
+      <div class="drop-zone" id="dropZone">
+        <input type="file" id="fileInput" accept="image/*" multiple hidden>
+        <div class="drop-content">
+          <svg class="drop-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="17 8 12 3 7 8"/>
+            <line x1="12" y1="3" x2="12" y2="15"/>
+          </svg>
+          <p class="drop-text">Drag & drop images here or <span class="browse">browse</span></p>
+          <p class="drop-formats">PNG • JPEG • WebP • GIF • BMP • ICO • SVG • AVIF</p>
+        </div>
+      </div>
+
+      <div class="controls" id="controls" style="display: none;">
+        <div class="control-group">
+          <label for="outputFormat">Convert to</label>
+          <select id="outputFormat">
+            <option value="image/png">PNG</option>
+            <option value="image/jpeg">JPEG</option>
+            <option value="image/webp">WebP</option>
+            <option value="image/bmp">BMP</option>
+            <option value="image/gif">GIF</option>
+          </select>
+        </div>
+        <div class="control-group quality-group" id="qualityGroup">
+          <label for="quality">Quality <span id="qualityValue">90</span>%</label>
+          <input type="range" id="quality" min="1" max="100" value="90">
+        </div>
+        <div class="control-group">
+          <label for="scale">Scale</label>
+          <select id="scale">
+            <option value="1">100% (Original)</option>
+            <option value="0.5">50%</option>
+            <option value="0.25">25%</option>
+            <option value="2">200%</option>
+          </select>
+        </div>
+        <button class="btn btn-convert" id="convertBtn">
+          <span class="btn-text">Convert All</span>
+          <span class="btn-loading" style="display: none;">
+            <span class="spinner"></span> Converting...
+          </span>
+        </button>
+      </div>
+
+      <div class="preview-section" id="previewSection" style="display: none;">
+        <h3>Images to convert <span id="fileCount">0</span></h3>
+        <div class="preview-grid" id="previewGrid"></div>
+      </div>
+
+      <div class="results" id="results" style="display: none;">
+        <h3>Converted <span id="resultCount">0</span> images</h3>
+        <div class="results-grid" id="resultsGrid"></div>
+        <button class="btn btn-download-all" id="downloadAllBtn">Download All as ZIP</button>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <p>All processing happens locally in your browser — your images never leave your device</p>
+    </footer>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gif.js@0.2.0/dist/gif.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
